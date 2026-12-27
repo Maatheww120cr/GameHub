@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>GAMEHUB — каталог игр</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="GAMEHUB — главная"><span class="brand-mark">G</span><span>GAME<span class="brand-accent">HUB</span></span></a>
+    <nav class="main-nav" aria-label="Основная навигация">
+      <a class="nav-link active" href="#home">Главная</a>
+      <a class="nav-link" href="#catalog">Каталог</a>
+      <a class="nav-link" href="#genres">Жанры</a>
+      <a class="nav-link" href="#minigames">Мини-игры</a>
+    </nav>
+    <button class="favorites-nav" id="favoritesNav"><span>♡</span> Избранное <b id="favoriteCount">0</b></button>
+    <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> ТВОЯ СЛЕДУЮЩАЯ ИГРА ЖДЁТ</div>
+        <h1>Найди игру.<br><span>Поймай момент.</span></h1>
+        <p>Исследуй мир видеоигр — от культовых приключений до свежих релизов. Всё, что хочется пройти, в одном месте.</p>
+        <a class="primary-btn" href="#catalog">Исследовать каталог <span>↗</span></a>
+        <div class="hero-stats"><div><strong id="totalGames">12</strong><small>игр в каталоге</small></div><i></i><div><strong>06</strong><small>жанров</small></div><i></i><div><strong>∞</strong><small>впечатлений</small></div></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-glow"></div>
+        <div class="hero-game-card">
+          <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1200&q=85" alt="Игровая атмосфера">
+          <div class="hero-card-overlay"></div>
+          <div class="hero-card-content"><span class="pill">ВЫБОР РЕДАКЦИИ</span><h2>Играй<br>по-крупному.</h2><span class="hero-caption">Открывай новые вселенные</span></div>
+        </div>
+        <div class="floating-tag tag-top">✦ GAME ON</div><div class="floating-tag tag-bottom">LEVEL UP <span>↗</span></div>
+      </div>
+    </section>
+
+    <section class="catalog-section" id="catalog">
+      <div class="section-heading">
+        <div><div class="eyebrow">БИБЛИОТЕКА GAMEHUB</div><h2>Каталог <span>игр</span></h2></div>
+        <div class="catalog-count"><span id="shownCount">12</span> игр найдено</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Найти игру..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <div class="sort-wrap"><span>Сортировка</span><select id="sortSelect" aria-label="Сортировка"><option value="popular">По популярности</option><option value="rating">По рейтингу</option><option value="year">Сначала новые</option><option value="name">По названию</option></select></div>
+      </div>
+      <div class="filter-row" id="genres">
+        <div class="genre-filters" id="genreFilters">
+          <button class="filter-chip selected" data-genre="Все">Все игры</button>
+          <button class="filter-chip" data-genre="Экшен">Экшен</button>
+          <button class="filter-chip" data-genre="RPG">RPG</button>
+          <button class="filter-chip" data-genre="Шутер">Шутеры</button>
+          <button class="filter-chip" data-genre="Приключения">Приключения</button>
+          <button class="filter-chip" data-genre="Песочница">Песочница</button>
+          <button class="filter-chip" data-genre="Хоррор">Хоррор</button>
+        </div>
+        <button class="reset-btn" id="resetFilters">Сбросить ↺</button>
+      </div>
+      <div class="games-grid" id="gamesGrid"></div>
+      <div class="empty-state" id="emptyState" hidden><div>⌕</div><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или выбрать другой жанр.</p><button class="secondary-btn" id="clearSearch">Сбросить фильтры</button></div>
+    </section>
+
+
+    <section class="arcade-section" id="minigames">
+      <div class="section-heading">
+        <div><div class="eyebrow">GAMEHUB ARCADE</div><h2>Мини-<span>игры</span></h2></div>
+        <div class="catalog-count">Небольшой перерыв между большими приключениями</div>
+      </div>
+      <div class="arcade-grid">
+        <article class="arcade-card reaction-card">
+          <div class="arcade-icon">⚡</div><div class="arcade-kicker">ПРОВЕРЬ СКОРОСТЬ</div>
+          <h3>Тест реакции</h3><p>Нажми на поле, как только оно станет зелёным. Проверь, насколько быстрые у тебя рефлексы.</p>
+          <div class="reaction-zone" id="reactionZone"><span id="reactionMessage">Нажми «Старт», чтобы начать</span></div>
+          <div class="arcade-controls"><button class="arcade-btn" id="reactionStart">Старт</button><span class="arcade-result" id="reactionResult">Лучшее: —</span></div>
+        </article>
+        <article class="arcade-card clicker-card">
+          <div class="arcade-icon">👾</div><div class="arcade-kicker">10 СЕКУНД НА РЕКОРД</div>
+          <h3>Кликер</h3><p>Жми на кнопку как можно быстрее. Сколько очков успеешь набрать за 10 секунд?</p>
+          <div class="clicker-score"><strong id="clickScore">0</strong><span>ОЧКОВ</span></div>
+          <div class="clicker-progress"><span id="clickProgress"></span></div>
+          <div class="arcade-controls"><button class="arcade-btn clicker-hit" id="clickerHit" disabled>ЖМИ!</button><button class="arcade-btn secondary-arcade" id="clickerStart">Начать раунд</button></div>
+          <div class="arcade-hint" id="clickerStatus">Раунд длится 10 секунд</div>
+        </article>
+        <article class="arcade-card ttt-card">
+          <div class="arcade-icon">✕</div><div class="arcade-kicker">КЛАССИКА</div>
+          <h3>Крестики-нолики</h3><p>Сыграй против друга на одном устройстве. Кто первым соберёт три символа?</p>
+          <div class="ttt-status" id="tttStatus">Ход: <b>✕</b></div>
+          <div class="ttt-board" id="tttBoard" aria-label="Поле крестики-нолики">
+            <button data-cell="0" aria-label="Клетка 1"></button><button data-cell="1" aria-label="Клетка 2"></button><button data-cell="2" aria-label="Клетка 3"></button>
+            <button data-cell="3" aria-label="Клетка 4"></button><button data-cell="4" aria-label="Клетка 5"></button><button data-cell="5" aria-label="Клетка 6"></button>
+            <button data-cell="6" aria-label="Клетка 7"></button><button data-cell="7" aria-label="Клетка 8"></button><button data-cell="8" aria-label="Клетка 9"></button>
+          </div>
+          <div class="arcade-controls"><button class="arcade-btn secondary-arcade" id="tttReset">Новая игра</button><span class="arcade-result" id="tttScore">✕ 0 : 0 ◯</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="bottom-banner">
+      <div><div class="eyebrow">ТВОЯ ИГРОВАЯ ПОЛКА</div><h2>Сохраняй то,<br>во что хочешь играть.</h2><p>Добавляй любимые игры в избранное — список останется с тобой даже после перезагрузки.</p></div>
+      <a href="#catalog" class="outline-btn">Выбрать игру <span>→</span></a>
+      <div class="banner-orbit">✳</div>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">G</span><span>GAME<span class="brand-accent">HUB</span></span></a><span>Твоя игровая вселенная.</span><span>© 2026 GAMEHUB</span></footer>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <article class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <img class="modal-image" id="modalImage" src="" alt="">
+      <div class="modal-body"><div class="modal-meta" id="modalMeta"></div><h2 id="modalTitle"></h2><p id="modalDescription"></p><div class="modal-footer"><span id="modalRating"></span><button class="primary-btn" id="modalFavorite">♡ В избранное</button></div></div>
+    </article>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
